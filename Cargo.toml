@@ -66,6 +66,7 @@ embassy = [
 ]
 defmt = ["dep:defmt"]
 memory-x = ["ch32-metapac/memory-x"]
+exti = []
 
 
 # Features starting with `_` are for internal use only. They're not intended
