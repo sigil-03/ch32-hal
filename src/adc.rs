@@ -90,11 +90,25 @@ impl<'d, T: Instance> Adc<'d, T> {
         Self { adc }
     }
 
+    pub fn calibrate(&mut self) -> u16 {
+        T::regs().ctlr2().modify(|w| { 
+                w.set_rstcal(true);
+                w.set_cal(true);
+            }
+        );
+        while !T::regs().ctlr2().read().cal() {}
+
+        // output calibration results
+        T::regs().rdatar().read().data()
+
+    }
+
     // regular conversion
     pub fn configure_channel(&mut self, channel: &mut impl AdcChannel<T>, rank: u8, sample_time: SampleTime) {
         channel.set_as_analog();
 
         let channel = channel.channel();
+        // let channel = 0;
 
         // sample time config
         if channel < 10 {
