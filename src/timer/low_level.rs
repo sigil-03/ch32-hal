@@ -352,13 +352,6 @@ impl<'d, T: GeneralInstance16bit> Timer<'d, T> {
         }
     }
 
-    // /// Enable timer outputs.
-    // pub fn enable_outputs(&self) {
-    //    unsafe { crate::pac::timer::Gptm::from_ptr(T::regs()) }
-    //       .bdtr()
-    //      .modify(|w| w.set_moe(true));
-    // }
-
     /// Set counting mode.
     #[cfg(not(timer_x0))]
     pub fn set_counting_mode(&self, mode: CountingMode) {
@@ -498,6 +491,11 @@ impl<'d, T: GeneralInstance16bit> Timer<'d, T> {
     /// Enable timer outputs.
     pub fn enable_outputs(&self) {
         self.tim.enable_outputs()
+    }
+
+    /// Disable timer outputs.
+    pub fn disable_outputs(&self) {
+        self.tim.disable_outputs()
     }
 
     // The following is not available in GPTM_2CH

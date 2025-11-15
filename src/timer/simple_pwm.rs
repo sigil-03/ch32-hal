@@ -93,6 +93,10 @@ impl<'d, T: GeneralInstance16bit> SimplePwm<'d, T> {
         this
     }
 
+    pub fn shutdown(&self) {
+        self.inner.disable_outputs();
+    }
+
     /// Enable the given channel.
     pub fn enable(&mut self, channel: Channel) {
         self.inner.enable_channel(channel, true);

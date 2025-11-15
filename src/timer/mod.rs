@@ -73,6 +73,7 @@ pub trait BasicInstance: CoreInstance {}
 
 trait SealedGeneralInstance: BasicInstance {
     fn enable_outputs(&self) {}
+    fn disable_outputs(&self) {}
 
     fn get_counting_mode(&self) -> low_level::CountingMode {
         // (vals::Cms::EDGEALIGNED, vals::Dir::UP),
@@ -172,6 +173,11 @@ foreach_interrupt! {
                 unsafe { crate::pac::timer::Adtm::from_ptr(Self::regs()) }
                     .bdtr()
                     .modify(|w| w.set_moe(true));
+            }
+            fn disable_outputs(&self) {
+                unsafe { crate::pac::timer::Adtm::from_ptr(Self::regs()) }
+                    .bdtr()
+                    .modify(|w| w.set_moe(false));
             }
             fn get_counting_mode(&self) -> low_level::CountingMode {
                 let regs = unsafe { crate::pac::timer::Adtm::from_ptr(Self::regs()) };
