@@ -90,17 +90,19 @@ impl<'d, T: Instance> Adc<'d, T> {
         Self { adc }
     }
 
+    pub fn shutdown(&mut self) {
+        T::regs().ctlr2().modify(|w| w.set_adon(false));
+    }
+
     pub fn calibrate(&mut self) -> u16 {
-        T::regs().ctlr2().modify(|w| { 
-                w.set_rstcal(true);
-                w.set_cal(true);
-            }
-        );
+        T::regs().ctlr2().modify(|w| {
+            w.set_rstcal(true);
+            w.set_cal(true);
+        });
         while !T::regs().ctlr2().read().cal() {}
 
         // output calibration results
         T::regs().rdatar().read().data()
-
     }
 
     // regular conversion
